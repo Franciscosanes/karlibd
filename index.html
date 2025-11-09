@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Karli's 25th Birthday Celebration</title>
+  
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+  <script src="script.js"></script>
+</head>
+<body>
+  <div class="contenedor-principal">
+
+    <!-- ========================================================= -->
+    <!-- 🏁 SECCIÓN 1: PORTADA -->
+    <!-- ========================================================= -->
+    <div class="invitacion">
+      <div class="contenido">
+        <a href="#textura" class="boton-ingresar" onclick="PlayAudio()">Ingresar</a>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 🎨 SECCIÓN 2: TEXTURA -->
+    <!-- ========================================================= -->
+    <div class="seccion-textura" id="textura">
+      <img src="karf.jpeg" alt="Textura decorativa" class="img-textura">
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 📸 SECCIÓN 3: RETRATOS -->
+    <!-- ========================================================= -->
+    <div class="seccion-car-verde" id="retratos">
+      <div class="contenido-ubicacion animado-scroll">
+        <img src="uni.jpg" alt="Cocodrilo" class="icono-cocodrilo">
+        <h2>Mis retratos</h2>
+        <p class="mensaje-retratos">
+          “Un cuarto de siglo, mil historias y un corazón.
+Esta sesión de fotos celebra mis 25 años: una etapa llena de energía, gratitud y amor por la vida.”
+        </p>
+        <div class="carrusel">
+          <img id="imagen-carrusel" src="karli1.jpg" alt="Retrato 1">
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 🕒 SECCIÓN 4: CUENTA REGRESIVA -->
+    <!-- ========================================================= -->
+    <div class="seccion-coc-verde" id="cuenta-regresiva">
+      <div class="contenido-ubicacion animado-scroll">
+        <img src="gat.jpg" alt="Princesa" class="icono-cocodrilo">
+        <h2>Cuenta regresiva...</h2>
+        <p class="mensaje-cuenta">
+          La cuenta regresiva para un día mágico ha comenzado.
+Cada latido, cada sonrisa y cada recuerdo nos acercan al momento de celebrar los 25 años de Karli.<br>
+          <strong>22 de Noviembre de 2025, 3:30 pm</strong><br>
+          ¡Te espero!
+        </p>
+
+        <div class="reloj">
+          <div><span id="dias2">0</span><small>días</small></div>
+          <div><span id="horas2">0</span><small>horas</small></div>
+          <div><span id="minutos2">0</span><small>min</small></div>
+          <div><span id="segundos2">0</span><small>seg</small></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 📍 SECCIÓN 5: UBICACIÓN -->
+    <!-- ========================================================= -->
+    <div class="seccion-rec-verde" id="ubicacion">
+      <div class="contenido-ubicacion animado-scroll">
+        <img src="ard.jpg" alt="Ubicación" class="icono-cocodrilo">
+        <h2>Ubicación del evento</h2>
+        <p><strong>Fecha:</strong> 22 de Noviembre del 2025</p>
+        <p><strong>Hora:</strong> 3:30 pm</p>
+        <p><strong>Dirección:</strong><br>
+          <em>Finca“La Herencia”</em>
+        </p>
+
+        <!-- Mapa -->
+        <div class="mapa-contenedor">
+          <iframe
+  src="https://www.google.com/maps?q=20.100493,-99.151640&hl=es&z=16&output=embed"
+  allowfullscreen
+  loading="lazy">
+</iframe>
+        </div>
+
+        <a href="https://maps.apple.com/place?coordinate=20.100493,-99.151640&name=Ubicaci%C3%B3n%20marcada&map=h"
+   target="_blank" class="boton-mapa">Cómo llegar</a>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 💌 SECCIÓN 6: CONFIRMACIÓN DE ASISTENCIA -->
+    <!-- ========================================================= -->
+    <div class="seccion-car-verde" id="confirmacion">
+      <div class="contenido-ubicacion animado-scroll">
+        <img src="cier.jpg" alt="Confirmación" class="icono-cocodrilo">
+        <h2>Confirma tu asistencia</h2>
+
+        <p class="mensaje-confirmacion">
+          Tu presencia hará este día aún más especial para mí.<br>
+          Si puedes acompañarme, me llenará de alegría contar contigo.<br>
+          Y si deseas dedicarme unas palabras, estaré feliz de leerlas.
+        </p>
+
+        <section class="rsvp">
+          <form id="form-confirmacion">
+            <input type="text" placeholder="Tu nombre" required>
+            <select name="acompanantes" required>
+              <option value="" disabled selected>Selecciona número de acompañantes</option>
+              <option value="0">0 (Voy solo/a)</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+            <textarea placeholder="Mensaje o dedicatoria (opcional)"></textarea>
+            <button type="submit">Confirmar asistencia</button>
+          </form>
+          <div id="mensaje-exito"></div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- ❤️ SECCIÓN 7: PIE DE PÁGINA -->
+    <!-- ========================================================= -->
+    <footer class="footer-invitacion" id="footer">
+      <div class="contenido-footer">
+        <p>
+          Gracias por ser parte de este momento tan especial en mi vida.<br>
+          <strong>Con cariño, Karla Delgado Rivera.</strong>
+        </p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- 🎵 AUDIO DE FONDO -->
+  <!-- ========================================================= -->
+  <audio id="musica1" autoplay loop>
+    <source src="lana.mp3" type="audio/mpeg">
+    Tu navegador no soporta reproducción de audio.
+  </audio>
+
+  <!-- ========================================================= -->
+  <!-- 📦 SCRIPT DEL FORMULARIO -->
+  <!-- ========================================================= -->
+  <script type="module" src="form.js"></script>
+</body>
+</html>
